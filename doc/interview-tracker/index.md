@@ -2,7 +2,7 @@
 title: Interview Tracker
 description: Personal Interview Progress Platform
 category: General
-order: 1
+order: 2
 createDate: 2025-09-22
 updateDate: 2025-09-22
 ---
