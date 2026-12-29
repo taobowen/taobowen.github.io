@@ -11,7 +11,7 @@ updateDate: 2026-12-29
 
 Interview Tracker is now an **agent skill**. My personal AI agent, such as Grok, uses it when it helps me apply for positions.
 
-It started as a focused web app, described below, that helps job‑seekers **track applications, visualize progress, and stay organized**. Built with **Next.js (App Router)**, **Tailwind**, **Firebase Auth**, and **Firestore**; charts rendered with **Recharts**.
+It started as a focused web app, described below, that helps job‑seekers **track applications, visualize progress, and stay organized**. The frontend is built with **Next.js (App Router)**, **Tailwind** and **Recharts**. The first version stored its data in Firebase. The backend now runs on **AWS**, with **API Gateway**, **Lambda**, **SQS** and **Cognito**, and a **PostgreSQL** database.
 
 # Why I built it
 
@@ -42,14 +42,22 @@ Job searches create scattered spreadsheets, sticky notes, and endless tabs. I de
   * Upload a CSV (required headers: `title, company, status`; optional: `location, jobUrl, createdAt, notes, rejectionReason, priority, jobType, remote, tags`).
   * Validates columns, previews row count, then bulk‑creates records.
 
-* **Auth & data**
+* **Gmail scan**
 
-  * Google sign‑in; each user's `applications` and `events` are Firestore subcollections under `users/{uid}`.
-  * Real‑time listeners keep the table and charts in sync; offline cache via IndexedDB.
+  * Reads job emails through the Gmail API and matches them with an AI classifier or fixed rules.
 
 # Data and architecture
 
-* **Next.js App Router** with client components for the interactive surfaces.
-* **Firebase Auth** (Google) and **Firestore**.
-* Event‑sourced status history in `users/{uid}/events` powers the **per‑app timeline chart**.
+* **Next.js App Router** with client components for the interactive surfaces, and an API proxy in front of the backend.
+* **API Gateway** and a **Lambda** function serve the backend API. **Cognito** tokens identify the user.
+* Two more **Lambda** functions scan Gmail and send notifications. They take their work from **SQS** queues and sign their calls to the backend with HMAC.
+* **PostgreSQL** stores the data. Every status change is kept as an event, which powers the **per‑app timeline chart**.
 * **Recharts** is used with restraint: defaults, gridlines and tooltips, with no heavy theming, to keep the UI calm.
+
+# System flow
+
+![System flow diagram: browser, Next.js, API Gateway, Lambda, SQS and PostgreSQL](./architecture.png)
+
+# Trust and auth boundaries
+
+![Auth boundaries diagram: Cognito for users, HMAC for internal workers](./auth.png)

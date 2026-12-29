@@ -27,7 +27,7 @@
     "sizes": "(max-width: 640px) 100vw, 640px"
   },
   "covers/InterviewTracker.png": {
-    "placeholder": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAAAQBQCdASoYABIAPwFsr1ErJaQisBgIAWAgCWcAwNwRAQvERNfj/Z/JcvEFMS3OawoAAP7p4vTEndPt7kaXYSmZLUDkj4lfbu451jXtgLB7WRUXeuHZgYXz2fqIvq13Wtr2ftwRtGDA/z5nfoQRgGNTl6ZKmcZHErOmeTcRuzFQOiwSFKJN3ZZZTEhiXLqutMcyCmAA",
+    "placeholder": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAADwBACdASoYABIAPwFqr1ErJaQisBgIAWAgCWcAwNwRAQvERNfj/ZCbC8QUxJtkxKQA/uni9MSd0+3uRpdhKZktQOSPiV9u7jnWNe2AsHtZFRd64dmBhfPZ+oi+rXda2vZ+3BHfM4xxShH79D+Hy64y4FAr64WXBVvquBgjXB9ds/Hpzk5zek4fH4XJ4vmQFNarNvMAJ6AAAA==",
     "srcset": {
       "webp": "assets/covers/InterviewTracker-320.webp 320w, assets/covers/InterviewTracker-640.webp 640w, assets/covers/InterviewTracker-960.webp 960w, assets/covers/InterviewTracker-1280.webp 1280w",
       "jpg": "assets/covers/InterviewTracker-320.jpg 320w, assets/covers/InterviewTracker-640.jpg 640w, assets/covers/InterviewTracker-960.jpg 960w, assets/covers/InterviewTracker-1280.jpg 1280w"
