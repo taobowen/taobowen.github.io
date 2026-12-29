@@ -1,15 +1,17 @@
 ---
 title: Interview Tracker
-description: A web app that tracks job applications and interview progress
-category: Web Apps
+description: A job application tracker, now a skill for my personal AI agent
+category: AI Agents
 order: 2
 createDate: 2025-09-22
-updateDate: 2025-09-22
+updateDate: 2026-12-29
 ---
 
 # About
 
-A focused web app that helps job‑seekers **track applications, visualize progress, and stay organized**. Built with **Next.js (App Router)**, **Tailwind**, **Firebase Auth**, and **Firestore**; charts rendered with **Recharts**.
+Interview Tracker is now an **agent skill**. My personal AI agent, such as Grok, uses it when it helps me apply for positions.
+
+It started as a focused web app, described below, that helps job‑seekers **track applications, visualize progress, and stay organized**. Built with **Next.js (App Router)**, **Tailwind**, **Firebase Auth**, and **Firestore**; charts rendered with **Recharts**.
 
 # Why I built it
 
@@ -19,7 +21,7 @@ Job searches create scattered spreadsheets, sticky notes, and endless tabs. I de
 ![Application list](./about2.png)
 ![Adding a job](./about3.png)
 
-# Core functionality
+# The web app
 
 * **Application management**
 
@@ -51,16 +53,3 @@ Job searches create scattered spreadsheets, sticky notes, and endless tabs. I de
 * **Firebase Auth** (Google) and **Firestore**.
 * Event‑sourced status history in `users/{uid}/events` powers the **per‑app timeline chart**.
 * **Recharts** is used with restraint: defaults, gridlines and tooltips, with no heavy theming, to keep the UI calm.
-
-
-# System flow
-
-![System flow diagram](./architecture.png)
-
-# Trust and auth boundaries
-
-![Auth boundaries diagram](./auth.png)
-
-# Release
-
-[Open Interview Tracker](https://interview-king.taobowen.com/)

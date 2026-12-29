@@ -69,4 +69,4 @@ updateDate: 2025-09-11
 
 # Release
 
-[GitHub repository](https://github.com/taobowen/Guidex_FEClick) · [Get the app on TestFlight](https://testflight.apple.com/join/kfbHgZCU)
+[Get the app on TestFlight](https://testflight.apple.com/join/kfbHgZCU)

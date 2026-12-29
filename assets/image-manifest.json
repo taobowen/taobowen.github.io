@@ -45,12 +45,12 @@
     "sizes": "(max-width: 640px) 100vw, 640px"
   },
   "covers/OnwaterGuide.png": {
-    "placeholder": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQBACdASoYABIAPwFsrU8rJiQiMAgBYCAJZQC1G4CDQJHXj62/CZ6jAAD+7C4CjcdgiVvhYFZuJBwJKPk1Lv6R0BlP1O1k+rIuCiRnJUX9AAAA",
+    "placeholder": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAACwBACdASoYABIAPvVmq06qpaQiMAwBUB6JaACdDiAAKUgbzMC5i4QgJrNL5pYAAP7ovdXx0HgYfwawZXBD4HcV99ckENN8nUAVdS5s/AyNN8goAUKdZ3AcafxtC3G3bxuDcr361DszHJvi1PXc4vpqwoD13l5JnsXdIpOKjMSWkgYyVQAAAA==",
     "srcset": {
-      "webp": "assets/covers/OnwaterGuide-320.webp 320w, assets/covers/OnwaterGuide-640.webp 640w, assets/covers/OnwaterGuide-960.webp 960w",
-      "jpg": "assets/covers/OnwaterGuide-320.jpg 320w, assets/covers/OnwaterGuide-640.jpg 640w, assets/covers/OnwaterGuide-960.jpg 960w"
+      "webp": "assets/covers/OnwaterGuide-320.webp 320w, assets/covers/OnwaterGuide-640.webp 640w, assets/covers/OnwaterGuide-960.webp 960w, assets/covers/OnwaterGuide-1280.webp 1280w",
+      "jpg": "assets/covers/OnwaterGuide-320.jpg 320w, assets/covers/OnwaterGuide-640.jpg 640w, assets/covers/OnwaterGuide-960.jpg 960w, assets/covers/OnwaterGuide-1280.jpg 1280w"
     },
-    "fallback": "assets/covers/OnwaterGuide-960.webp",
+    "fallback": "assets/covers/OnwaterGuide-1280.webp",
     "sizes": "(max-width: 640px) 100vw, 640px"
   },
   "covers/UIValidationToolkit.png": {
