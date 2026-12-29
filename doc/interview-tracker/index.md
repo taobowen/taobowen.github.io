@@ -1,31 +1,33 @@
 ---
 title: Interview Tracker
-description: Personal Interview Progress Platform
-category: General
+description: A job application tracker, now a skill for my personal AI agent
+category: AI Agents
 order: 2
 createDate: 2025-09-22
-updateDate: 2025-09-22
+updateDate: 2026-12-29
 ---
 
-# Interview Tracker — Personal Interview Progress Platform
+# About
 
-A focused web app that helps job‑seekers **track applications, visualize progress, and stay organized**. Built with **Next.js (App Router)**, **Tailwind**, **Firebase Auth**, and **Firestore**; charts rendered with **Recharts**.
+Interview Tracker is now an **agent skill**. My personal AI agent, such as Grok, uses it when it helps me apply for positions.
 
-## Why I built it
+It started as a focused web app, described below, that helps job‑seekers **track applications, visualize progress, and stay organized**. The frontend is built with **Next.js (App Router)**, **Tailwind** and **Recharts**. The data is stored in **Firebase**. The backend API runs on **AWS Lambda**, with **API Gateway**, **SQS** and **Cognito**.
+
+# Why I built it
 
 Job searches create scattered spreadsheets, sticky notes, and endless tabs. I designed Interview Tracker to consolidate everything into one clean interface: **add roles fast, update statuses in one click, and see trends instantly**. The goal was to make progress feel visible, actionable, and calm.
 
-![About](./about.png)
-![About](./about2.png)
-![About](./about3.png)
+![Analytics dashboard](./about.png)
+![Application list](./about2.png)
+![Adding a job](./about3.png)
 
-## Core functionality
+# The web app
 
 * **Application management**
 
   * Add, edit, and delete roles with **title, company, location, link, notes**, and optional **rejection reason**.
   * Inline **status updates** (Saved → Applied → OA → Screen → Tech → Onsite → Offer → Accepted/Rejected) with automatic **timestamping** and event logging.
-  * **Sort** the table by **Create date**, **Update date**, or **Status**; **search** across title/company/location/notes; **filter** by status.
+  * **Sort** the table by **Create date**, **Update date**, or **Status**; **search** across title, company, location and notes; **filter** by status.
   * Per‑application **Details drawer** with a **timeline chart** showing the full history of status changes and their dates.
 
 * **Analytics dashboard**
@@ -40,27 +42,23 @@ Job searches create scattered spreadsheets, sticky notes, and endless tabs. I de
   * Upload a CSV (required headers: `title, company, status`; optional: `location, jobUrl, createdAt, notes, rejectionReason, priority, jobType, remote, tags`).
   * Validates columns, previews row count, then bulk‑creates records.
 
-* **Auth & data**
+* **Gmail scan**
 
-  * Google sign‑in; per‑user Firestore subcollections (`users/{uid}/applications`, `users/{uid}/events`).
-  * Real‑time listeners keep the table and charts in sync; offline cache via IndexedDB.
+  * Reads job emails through the Gmail API and matches them with an AI classifier or fixed rules.
 
-## Data & architecture
+# Data and architecture
 
-* **Next.js App Router** with client components for the interactive surfaces.
-* **Firebase Auth** (Google) and **Firestore**.
-* Event‑sourced status history in `users/{uid}/events` powers the **per‑app timeline chart**.
-* **Recharts** is used in a restraint: defaults + gridlines + tooltips; no heavy theming to keep the UI calm.
+* **Next.js App Router** with client components for the interactive surfaces, and an API proxy in front of the backend.
+* **API Gateway** and a **Lambda** function serve the backend API. **Cognito** tokens identify the user.
+* **Firebase** stores the applications and their history.
+* Two more **Lambda** functions scan Gmail and send notifications. They take their work from **SQS** queues and sign their calls to the backend with HMAC.
+* Every status change is kept as an event, which powers the **per‑app timeline chart**.
+* **Recharts** is used with restraint: defaults, gridlines and tooltips, with no heavy theming, to keep the UI calm.
 
+# System flow
 
-## System Flow (Current)
+![System flow diagram: browser, Next.js, API Gateway, Lambda, SQS and Firebase](./architecture.png)
 
-![Architecture](./architecture.png)
+# Trust and auth boundaries
 
-## Trust + Auth Boundaries
-
-![Auth](./auth.png)
-
-# Release
-
-> Click [here](https://interview-king.taobowen.com/) to reach the website
+![Auth boundaries diagram: Cognito for users, HMAC for internal workers](./auth.png)

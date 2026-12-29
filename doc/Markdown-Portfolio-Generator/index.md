@@ -1,7 +1,7 @@
 ---
 title: Portfolio Auto-Generator
-description: Elegant Developer Portfolio Builder from Markdown Files.
-category: General
+description: A command-line tool that turns Markdown files into a portfolio site
+category: Developer Tools
 createDate: 2025-07-18
 updateDate: 2025-07-18
 ---
@@ -10,27 +10,24 @@ updateDate: 2025-07-18
 
 > A minimalist, project-first portfolio generator built with **Node.js**. It produces a responsive site that looks great on desktop, tablet, and mobile and keeps your content in simple **Markdown**.
 >
-> Scaffold an initial portfolio folder in one command.
+> - Set up a portfolio folder with one command.
+> - Write each project as a Markdown file, with a short `about.md` as the intro.
+> - Build the site with one command and preview it locally.
+> - Publish it directly to GitHub Pages (username.github.io).
 >
-> Write projects as *.md files; include a lightweight about.md for a short intro.
->
-> Preview locally with a dev server; build for production with a single command.
->
-> Designed to publish directly to GitHub Pages (username.github.io) for quick updates and previews.
+> This site is built with it.
 
-![About](./about1.png)
-![About](./about2.png)
+![Portfolio generator overview](./about1.png)
+![The same portfolio on desktop, tablet and phone](./about2.png)
 
-# Why do this
+# Why
 
 > Most portfolio tools ship bloated templates—long background stories, full resumes, awards grids—making the site look “full” while burying the actual projects. This tool takes the opposite approach:
 >
-> Hard-core, project-centric layout that surfaces problem → solution → impact.
->
-> No duplicate resume fluff (that already lives in your CV/LinkedIn).
->
-> Faster to author and maintain; visitors immediately see your technical depth and build details.
+> - The layout puts projects first: problem → solution → impact.
+> - It does not repeat your resume, which already lives in your CV and on LinkedIn.
+> - It is faster to write and maintain, and visitors see the technical details right away.
 
 # Release
 
-> Click [here](https://github.com/taobowen/Portfolio) for Source code and usage guide
+[Source code and usage guide](https://github.com/taobowen/Portfolio) · [npm package](https://www.npmjs.com/package/portfolio-xs)

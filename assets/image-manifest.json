@@ -9,7 +9,7 @@
     "sizes": "(max-width: 640px) 100vw, 640px"
   },
   "covers/Guidexpect.png": {
-    "placeholder": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAABQBQCdASoYABgAPwFurk8rJqQiMAgBYCAJYwC2yYzQ5NrcIKTGn0OrCXJtdxNFp0fXnAAA/pADt5BizrGYEgX8Qy1WTN12pIqJHcNUFN8dKMK9pfxRLjgW+getd5R+GbVyUXlmFZI2XP7h4o4XieoC744hsTcF3lubKDg1PQneTiTX1hQz+iKtNgpvqSxSY4bPpiz77HGYDHmGF3z2IbPVEW+/sdEVEVqEj5/AAAA=",
+    "placeholder": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAAAwBQCdASoYABgAPwFurU6rJqQiMAgBYCAJYwC7AYy832w7je6YBFzwSo8WFRBbiO8oUAD+kXHpDpPqYi4HApmckDkavZxeYP/vAYu97QkmwGb+FQn3jF7LnCvzTYOwv6HuG/+X3j7aR+ZDef7njYjh7LuRlQpFl0+Drh0D7eweAwmMrm5QoELTKgg0Qrg2u0QLOisXjYUHBXzXU4ZwlSVAB8GC8Rl2P0oAAA==",
     "srcset": {
       "webp": "assets/covers/Guidexpect-320.webp 320w, assets/covers/Guidexpect-640.webp 640w, assets/covers/Guidexpect-960.webp 960w, assets/covers/Guidexpect-1280.webp 1280w",
       "jpg": "assets/covers/Guidexpect-320.jpg 320w, assets/covers/Guidexpect-640.jpg 640w, assets/covers/Guidexpect-960.jpg 960w, assets/covers/Guidexpect-1280.jpg 1280w"
@@ -18,7 +18,7 @@
     "sizes": "(max-width: 640px) 100vw, 640px"
   },
   "covers/IOCPageInspector.png": {
-    "placeholder": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADwAwCdASoYABAAPwFqrE8rJiQiMAgBYCAJQBOmUABfgOwErULree8AAP7uoHECiZFA1MogYJ+2bHTF5J0VYJ8S41dgRVSnLsQr/dR43Ofw8cKuGTwg11a4AAA=",
+    "placeholder": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACwAwCdASoYABAAPwFqrU8rJiQiMAgBYCAJQBOgA9HnfeOjldSUAAD+7qBxAomRQNTKIGDLc7PPZ/a5Q9BkIBWB94bF/miLFwU5H2IYTigNCy5e6GcwDGAA",
     "srcset": {
       "webp": "assets/covers/IOCPageInspector-320.webp 320w, assets/covers/IOCPageInspector-640.webp 640w, assets/covers/IOCPageInspector-960.webp 960w, assets/covers/IOCPageInspector-1280.webp 1280w",
       "jpg": "assets/covers/IOCPageInspector-320.jpg 320w, assets/covers/IOCPageInspector-640.jpg 640w, assets/covers/IOCPageInspector-960.jpg 960w, assets/covers/IOCPageInspector-1280.jpg 1280w"
@@ -27,7 +27,7 @@
     "sizes": "(max-width: 640px) 100vw, 640px"
   },
   "covers/InterviewTracker.png": {
-    "placeholder": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAADQBACdASoYABIAPwFurlCrJiQisBgIAWAgCWcAuwARAQvERNeYUTqyiHhj/0F1wAD+6eL0xJ3T7e5Gl2EpmS1A5I+JX27uOdY17YCwe1kVF3rh2RwfiVKUJ8rpnDueIf3oR3b7eYGvxSqzsj2fbgwJ9rsF1Xs8FL3E3PbWXEjdLZbmJLoUpQ9JxQgSykXG1SckBulwDss1ZX1weAA=",
+    "placeholder": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAAAwBQCdASoYABIAPwFqr1ErJaQisBgIAWAgCWcAwNwRAQu6Wi/f+4QtTSLw7VVYh8YqYAD+6eMgb7qPqYbcOwCVpxi+GttSD4RLnT7MAvPXhU0Dwf0DolJ5TlLZGt8LpHEum/dvjp0nh9mV+E5pvKkZOrViq3zqiq0lTMWprnXB9xbwTqfPSIMHkIuLBL7jZ632SBCIAAA=",
     "srcset": {
       "webp": "assets/covers/InterviewTracker-320.webp 320w, assets/covers/InterviewTracker-640.webp 640w, assets/covers/InterviewTracker-960.webp 960w, assets/covers/InterviewTracker-1280.webp 1280w",
       "jpg": "assets/covers/InterviewTracker-320.jpg 320w, assets/covers/InterviewTracker-640.jpg 640w, assets/covers/InterviewTracker-960.jpg 960w, assets/covers/InterviewTracker-1280.jpg 1280w"
@@ -45,16 +45,16 @@
     "sizes": "(max-width: 640px) 100vw, 640px"
   },
   "covers/OnwaterGuide.png": {
-    "placeholder": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAABQBACdASoYABIAPwFsrU8rJiQiMAgBYCAJZQC06CFTRv0Nxa8EdjEMcoQAAP7sLgKNx2F/lpR8KcvoGcCVrwaebtXFdmK1BGBZAES0VlkoAA==",
+    "placeholder": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAACwBACdASoYABIAPvVmq06qpaQiMAwBUB6JaACdDiAAKUgbzMC5i4QgJrNL5pYAAP7ovdXx0HgYfwawZXBD4HcV99ckENN8nUAVdS5s/AyNN8goAUKdZ3AcafxtC3G3bxuDcr361DszHJvi1PXc4vpqwoD13l5JnsXdIpOKjMSWkgYyVQAAAA==",
     "srcset": {
-      "webp": "assets/covers/OnwaterGuide-320.webp 320w, assets/covers/OnwaterGuide-640.webp 640w, assets/covers/OnwaterGuide-960.webp 960w",
-      "jpg": "assets/covers/OnwaterGuide-320.jpg 320w, assets/covers/OnwaterGuide-640.jpg 640w, assets/covers/OnwaterGuide-960.jpg 960w"
+      "webp": "assets/covers/OnwaterGuide-320.webp 320w, assets/covers/OnwaterGuide-640.webp 640w, assets/covers/OnwaterGuide-960.webp 960w, assets/covers/OnwaterGuide-1280.webp 1280w",
+      "jpg": "assets/covers/OnwaterGuide-320.jpg 320w, assets/covers/OnwaterGuide-640.jpg 640w, assets/covers/OnwaterGuide-960.jpg 960w, assets/covers/OnwaterGuide-1280.jpg 1280w"
     },
-    "fallback": "assets/covers/OnwaterGuide-960.webp",
+    "fallback": "assets/covers/OnwaterGuide-1280.webp",
     "sizes": "(max-width: 640px) 100vw, 640px"
   },
   "covers/UIValidationToolkit.png": {
-    "placeholder": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAABwAwCdASoYABIAPwFsrE8rJiQjMAgBYCAJaQAAVFu83p79H7AArsiACQiGeOGJNuStyO8j/gaC2NZSZU0q98PspjJEPQ6oMXRRhVmk+lZ4nbYgAAA=",
+    "placeholder": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADwAwCdASoYABIAPwForlErJaQisBgIAWAgCWUAs4AQ9CaYC4xx1T08AP6pycx/M7fo3JY98BJ8EQV6o4nAFEsChoNdhNFucQHkJkJEa16ezwFuT4uvFr1fhdOeR/jP5V6vAzu/b74AZ2+AAAA=",
     "srcset": {
       "webp": "assets/covers/UIValidationToolkit-320.webp 320w, assets/covers/UIValidationToolkit-640.webp 640w, assets/covers/UIValidationToolkit-960.webp 960w, assets/covers/UIValidationToolkit-1280.webp 1280w",
       "jpg": "assets/covers/UIValidationToolkit-320.jpg 320w, assets/covers/UIValidationToolkit-640.jpg 640w, assets/covers/UIValidationToolkit-960.jpg 960w, assets/covers/UIValidationToolkit-1280.jpg 1280w"
