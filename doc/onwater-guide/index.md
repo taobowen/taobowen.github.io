@@ -21,11 +21,17 @@ updateDate: 2026-12-29
 >
 > The hard part is the **system**: turning government map data into places worth fishing, finding a good route within seconds, and keeping a session going when the lake has no signal.
 
-# How it works
+# Architecture
 
-![Workflow: Ontario open data, lake structure, spatial snapshot, AI strategy, route search, guided session](./workflow.png)
+> The iPhone app talks to one Spring Boot API on AWS. Heavy lake processing runs on separate workers, which start when jobs arrive and scale back to zero.
 
-> The language model decides **what to look for**: structure types, depths and techniques. It **never returns coordinates**. Deterministic code finds the places, checks the limits and builds the route.
+![Architecture diagram: the iPhone app, the API, workers and data stores on AWS, and outside services](./architecture.png)
+
+# System design
+
+> The language model decides **what to look for**: structure types, depths and techniques. It **never returns coordinates**. Deterministic code finds the places, checks the limits and builds the route. Ice trips have their own planner, built on the same optimizer.
+
+![System design diagram: from trip request to plan, and from session events to checked advice](./system-design.png)
 
 # Tech stack
 
@@ -44,6 +50,10 @@ updateDate: 2026-12-29
 > Workers import Ontario's open GIS data into **PostGIS** and keep the raw files in S3. Contour-topology algorithms then find humps, basins, drop-offs, flats, points and island edges.
 >
 > Each type of structure is processed on its own, so one failed step does not erase good results from the others.
+>
+> A lake goes live only after it passes the checks. Publishing switches to the new version in one step, so a plan never sees a half-finished lake.
+
+![Data pipeline diagram: open data, import, quality gate, structure, snapshot, publish](./data-pipeline.png)
 
 ## Precomputed lakes: fixing a 265-second plan
 
@@ -69,6 +79,12 @@ updateDate: 2026-12-29
 ## Testing an agent without going fishing
 
 > A simulator plays whole fishing days through the public API, with GPS, weather, bites and catches. I use it to compare agent versions and measure their cost. The live version can be changed or rolled back without a new deployment.
+
+## CI/CD
+
+> Every release starts from one approved commit. For the backend, GitHub Actions runs the full test suite, builds one Docker image and deploys it to staging with AWS CDK. Production gets **the same image**, not a new build. A failed rollout goes back to the previous version.
+
+![CI/CD diagram: feature branch, dev, promotion tests, staging, production and App Store](./ci-cd.png)
 
 # Tradeoffs
 

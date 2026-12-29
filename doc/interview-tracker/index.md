@@ -11,7 +11,7 @@ updateDate: 2026-12-29
 
 Interview Tracker is now an **agent skill**. My personal AI agent, such as Grok, uses it when it helps me apply for positions.
 
-It started as a focused web app, described below, that helps job‑seekers **track applications, visualize progress, and stay organized**. The frontend is built with **Next.js (App Router)**, **Tailwind** and **Recharts**. The first version stored its data in Firebase. The backend now runs on **AWS**, with **API Gateway**, **Lambda**, **SQS** and **Cognito**, and a **PostgreSQL** database.
+It started as a focused web app, described below, that helps job‑seekers **track applications, visualize progress, and stay organized**. The frontend is built with **Next.js (App Router)**, **Tailwind** and **Recharts**. The first version stored its data in Firebase. The backend now runs on **AWS**, with **API Gateway**, **Lambda**, **SQS** and **Cognito**.
 
 # Why I built it
 
@@ -51,12 +51,12 @@ Job searches create scattered spreadsheets, sticky notes, and endless tabs. I de
 * **Next.js App Router** with client components for the interactive surfaces, and an API proxy in front of the backend.
 * **API Gateway** and a **Lambda** function serve the backend API. **Cognito** tokens identify the user.
 * Two more **Lambda** functions scan Gmail and send notifications. They take their work from **SQS** queues and sign their calls to the backend with HMAC.
-* **PostgreSQL** stores the data. Every status change is kept as an event, which powers the **per‑app timeline chart**.
+* Every status change is kept as an event, which powers the **per‑app timeline chart**.
 * **Recharts** is used with restraint: defaults, gridlines and tooltips, with no heavy theming, to keep the UI calm.
 
 # System flow
 
-![System flow diagram: browser, Next.js, API Gateway, Lambda, SQS and PostgreSQL](./architecture.png)
+![System flow diagram: browser, Next.js, API Gateway, Lambda, SQS and database](./architecture.png)
 
 # Trust and auth boundaries
 
