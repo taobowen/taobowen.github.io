@@ -1,12 +1,12 @@
-Currently seeking full-stack development work opportunities in the Toronto area!
+Hi, I'm Bowen, a full-stack engineer currently seeking full-stack development work in the Toronto area.
 
-Experienced in full-stack development for several years, proficient in large-scale frontend project development, participated in the development of the ticketing system for the Beijing Winter Olympics.
+I take products from idea to release. My latest is **AnglerPilot**, an iPhone app that plans a fishing trip and guides you on the water.
 
-Experienced in developing complex distributed backend services, developed an automated console review platform for over 100 products at Alibaba Cloud.
+Before that, I helped build the ticketing system for the Beijing Winter Olympics. At Alibaba Cloud, I developed an automated review platform for the consoles of over 100 products.
 
-Just graduated from Lakehead University. Learning AI, with a focus on practical application and a passion for creating valuable solutions.
+I graduated from Lakehead University, and I focus on using AI in products that solve real problems.
 
-- 💼 I used to work in Alibaba. Currently I am living in Canada.
-- 🤔 I am a full-stack development engineer.
-- 📫 If you are interested in me, contact me via this email: taobowen19990315@gmail.com
-- 😄 Hobby: 🏂 🏊 🏖️ 🎷 ⛺️
+- 💼 Previously at Alibaba, now living in Canada
+- 🤔 Full-stack: large frontend projects, mobile apps and distributed backend services
+- 📫 Email me at taobowen19990315@gmail.com
+- 😄 Hobbies: 🏂 🏊 🏖️ 🎷 ⛺️

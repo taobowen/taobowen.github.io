@@ -1,7 +1,7 @@
 ---
 title: IOC Page Inspector
-description: Page Resource Capture Plugin & Winter Olympics Demo Client
-category: General
+description: Offline demos of the Winter Olympics ticketing system
+category: Developer Tools
 createDate: 2025-07-18
 updateDate: 2025-07-18
 ---
@@ -13,7 +13,7 @@ updateDate: 2025-07-18
 > - a Chrome extension that snapshots product pages and their network activity, and
 > - an Electron demo client that replays those snapshots offline.
 
-![About](./about.png)
+![Capture and replay overview](./about.png)
 
 # Idea
 
@@ -25,15 +25,15 @@ updateDate: 2025-07-18
 >
 > The Electron client acts as the demo platform: it offers an OSS sync interface and loads assets on demand, so product flows can be demonstrated without any live servers.
 
-![Design](./design.png)
+![Capture and replay design](./design.png)
 
 
 # Architecture
 
-![Architecture](./architecture.png)
+![Architecture diagram](./architecture.png)
 
 
-# Feature & Advantage
+# Benefits
 
 > **Cost & simplicity:** No need to keep staging/prod mirrors alive for demos.
 >

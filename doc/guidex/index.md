@@ -1,7 +1,7 @@
 ---
 title: Guidex (AI)
-description: AI Skiing Coach
-category: General
+description: An AI ski coach that gives feedback on your videos
+category: AI & Mobile Apps
 order: 3
 createDate: 2025-09-11
 updateDate: 2025-09-11
@@ -11,14 +11,14 @@ updateDate: 2025-09-11
 
 > An end-to-end coaching system that analyzes user-uploaded skiing videos and returns actionable, personalized feedback. The platform combines computer vision for pose tracking, Transformers for technique classification, and an LLM with RAG for natural-language guidance. Frontends are built with React/React Native; services run on a Java backend with training on Amazon SageMaker and data stored in MySQL plus a Vector DB for retrieval.
 
-![About](./about1.png)
-![About](./about2.png)
+![Guidex steps: upload, analysis, recommendations and progress](./about1.png)
+![Guidex app screens](./about2.png)
 
 # Architecture
 
-![Architecture](./architecture.png)
+![Architecture diagram](./architecture.png)
 
-# Tech Detail
+# Technical details
 
 > High-level flow:
 > User video → Preprocessing → Pose Estimation → Feature Extraction → Performance Analysis → LLM (RAG) Feedback → Results
@@ -69,4 +69,4 @@ updateDate: 2025-09-11
 
 # Release
 
-[Github respository](https://github.com/taobowen/Guidex_FEClick) · [Get APP](https://testflight.apple.com/join/kfbHgZCU)
+[GitHub repository](https://github.com/taobowen/Guidex_FEClick) · [Get the app on TestFlight](https://testflight.apple.com/join/kfbHgZCU)

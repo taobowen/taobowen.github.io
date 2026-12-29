@@ -1,76 +1,83 @@
 ---
-title: Onwater Guide
-description: From official Ontario GIS to a time-aware plan on the boat
-category: General
+title: AnglerPilot
+description: An iPhone app that plans your fishing day and guides you on the water
+category: AI & Mobile Apps
 order: 1
 createDate: 2026-09-09
-updateDate: 2026-09-09
+updateDate: 2026-12-29
 ---
 
 # About
 
-> **Onwater Guide** turns official Ontario lake GIS into an executable, time-stamped fishing route — then stays with you on the boat. I ingest paginated government ArcGIS data into **PostGIS**, extract bathymetric structure with contour-topology algorithms, precompute an immutable **spatial planning snapshot**, and run **time-aware beam search** over weather windows and realistic boat travel. An LLM writes strategy preferences. It **never picks coordinates**. The Expo app executes the plan offline-first.
+> **AnglerPilot** (formerly Onwater Guide) is an iPhone app for boat, shore and ice fishing. You pick a lake, a species and the hours you have. It builds an ordered route from the lake's depth and structure, the weather and the light. Once you start fishing, an AI agent can suggest when to stay, move, or change your lure, depth or retrieve.
 >
-> Two plan modes, same spatial engine: **Standard** (deterministic GIS structure) and **AI-Enhanced** (hybrid GIS + vision, only when that product snapshot is ready).
+> I designed and built it on my own: the iOS app, the backend, the lake data pipeline, the route optimizer, the agent and the cloud infrastructure.
 
-![About](./about.png)
+![Four AnglerPilot screens: a trip plan, live advice, an ice plan and trip results](./about.png)
 
 # Why
 
-> Reading a bathymetry chart is slow. Combining it with weather windows, launch choice, boat range, and regulations is slower. Most fishing apps stop at a pin on a map.
+> Reading a depth chart is slow. Combining it with the weather, the launch, the boat's range and the time you have is slower. Most fishing apps stop at a pin on a map.
 >
-> The hard problem is a **systems** problem: Simcoe-scale geometry, jobs that cannot sit on a 2 GB API, and a session that must keep working when the lake has no signal. This is not a CRUD wrapper around a chat model.
+> The hard part is the **system**: turning government map data into places worth fishing, finding a good route within seconds, and keeping a session going when the lake has no signal.
 
-# Data workflow
+# How it works
 
-> Official Ontario GIS in, an executable route out. Heavy lake work (import, structure, snapshot) runs on demand; Generate Plan and the session stay on the always-on API.
+![Workflow: Ontario open data, lake structure, spatial snapshot, AI strategy, route search, guided session](./workflow.png)
+
+> The language model decides **what to look for**: structure types, depths and techniques. It **never returns coordinates**. Deterministic code finds the places, checks the limits and builds the route.
+
+# Tech stack
+
+> **App:** React Native, Expo, TypeScript, Mapbox, SQLite
 >
-> **Spring Boot** + **PostGIS**, Expo and Next.js on the same Cognito pool. Workers are `ecs:RunTask`, not a second service.
-
-![Workflow](./workflow.png)
-
-# Tech Detail
-
-> **Flow:** Ontario LIO → import worker → canonical PostGIS → process worker (GIS / optional Vision → Hybrid) → spatial snapshot → Generate Plan → Expo guided session.
-
-## Official GIS ingest
-
-> **15+** Ontario LIO dataset types (bathymetry, shoreline, access, species, FMZ, …) via paginated ArcGIS REST. Raw pages land in S3 with **SHA-256 manifests**; canonical rows live in PostGIS (SRID 4326, GIST indexes).
+> **Backend:** Java 21, Spring Boot, PostgreSQL with PostGIS, Flyway
 >
-> Lake identity uses a **0.05°** envelope around the catalog centroid — a 0.2° window returns thousands of waterbodies and can miss the target polygon. Access points associate only if they sit inside the boundary or within **300 m** in a projected metric CRS. Bbox hits that fail association stay raw.
-
-## Structure — GIS, then optional vision
-
-> Contour-topology extractors, not a fabricated slope raster on sparse soundings:
+> **AI:** OpenAI structured outputs and tool calling, Langfuse tracing and evaluation
 >
-> - **HUMP / BASIN** — nested closed contours (local high vs local deep)
-> - **DROP_OFF** — nearby contours with tight spacing and steep gradient
-> - **FLAT / POINT / ISLAND_EDGE** — low-gradient interiors, shoreline prominence, island buffers
->
-> Each feature type replaces independently. A failed FLAT does not wipe a good HUMP. The lake can finish **PARTIAL**.
->
-> **Hybrid** renders a georeferenced bathymetric PNG from *our* PostGIS vectors, sends it to GPT Vision, affine-transforms pixel JSON to EPSG:4326, and merges only after parent GIS/VISION run IDs are pinned. Provenance-invalid rows are not product-ready. Generate Plan never auto-runs processing.
+> **Cloud:** AWS CDK, ECS Fargate, RDS, S3, SQS, Cognito
 
-## Spatial snapshots — the 265-second defect
+# Engineering highlights
 
-> On Rice Lake GIS, Generate Plan rebuilt targets, zones, and A* on every request: **~265 s total, ~257 s in route search**. The fix is architectural, not a tighter loop.
->
-> A **SpatialPlanningSnapshot** is built once (RUNNING → nav tiles → targets → PhysicalZones → portals → READY). Generate loads that row by id. Missing READY → `SPATIAL_SNAPSHOT_NOT_READY`.
->
-> PhysicalZones are coherence-constrained clusters on a shared metric raster — water-path diameter, coverage density, STRtree neighbor discovery so pair checks stay ≪ n². The navigation raster samples water/island conservatively; in-memory A* does not cut diagonal corners. GIS/HYBRID process awaits snapshot READY on the **same worker**. A later admin rebuild recomputes products from current features and algorithm versions. It is not “reload S3.”
+## From open map data to fishing structure
 
-## Time-aware planning and ops
-
-> Strategy (LLM) records pipeline + analysis version. Coarse PostGIS candidate queries avoid loading every Simcoe feature. Hard filters use **authoritative regulation geometry** — catalogue `rawText` is never parsed as a polygon. Ranking is deterministic. A **beam search** jointly chooses sequence, arrival instants, dwell, optional WAIT, and return against persisted weather — no live forecast call at Generate time.
+> Workers import Ontario's open GIS data into **PostGIS** and keep the raw files in S3. Contour-topology algorithms then find humps, basins, drop-offs, flats, points and island edges.
 >
-> Admin import / process / snapshot return **202 + jobId**. The API inserts QUEUED, then `RunTask`. Workers claim atomically, heartbeat, commit SUCCEEDED/FAILED, then exit. The worker security group and its RDS 5432 ingress live in **ApiStack**, so the usual CI deploy applies them. ALB idle timeout stays **15 minutes** until a representative Simcoe Generate Plan is measured.
+> Each type of structure is processed on its own, so one failed step does not erase good results from the others.
+
+## Precomputed lakes: fixing a 265-second plan
+
+> An early version rebuilt the fishing targets and water paths on every request. On Rice Lake, one plan took **about 265 seconds, 257 of them in route search**.
+>
+> I moved that work out of the request. Each lake now has an immutable **spatial snapshot** with its targets, zones and a navigation grid. A plan loads the snapshot, and the route search has a budget of **10 seconds**.
+
+## Route optimization
+
+> Boat routes use **adaptive large neighbourhood search (ALNS)**. It chooses the stops, their order and the time at each one, within the limits of the trip window and the boat's range. Every delivered boat route is checked against real water paths.
+>
+> **Beam search** stays as an independent planner and takes over if ALNS fails. With the same inputs on 17 lakes, ALNS found a higher-value route than beam search on 16 and tied on one.
+
+## A real-time agent with limits
+
+> The agent wakes up on events such as an arrival, a run of bites, a quiet spell or a change in the weather. It can call six read-only tools, for example to look up nearby stops, the structure of a stop or another route.
+>
+> - **Safety comes first.** Fixed rules for storms, strong wind and remaining range run before the model does. When they block, the model is not called and the advice is to head back.
+> - **Every answer is checked.** A validator checks the stop, range, time, weather and more. If an answer fails, the advice is to stay.
+> - **Every run is bounded.** Model turns, tool calls and total time all have limits.
+> - **You decide.** A suggested move happens only when you accept it.
+
+## Testing an agent without going fishing
+
+> A simulator plays whole fishing days through the public API, with GPS, weather, bites and catches. I use it to compare agent versions and measure their cost. The live version can be changed or rolled back without a new deployment.
 
 # Tradeoffs
 
-> **Public-IP Fargate instead of NAT** — an MVP cost choice, not a hardened private-subnet design. Always-on cost is ALB + one small API task + Single-AZ RDS; workers bill only while they run.
+> **Simple infrastructure.** Tasks run on Fargate without a NAT gateway, and the database runs in a single zone. This keeps the fixed cost low, at the price of a less hardened setup.
 >
-> **Not certified marine navigation.** Boat reachability is a geodesic × detour × land-crossing heuristic. Regulations coverage is partial. Fishing quality is not field-validated. Those limits stay in the product copy because hiding them would be the junior move.
+> **Not certified marine navigation.** Routes depend on the available map data. Ice plans are not an ice-safety assessment.
 
 # Release
 
-[Onwater Guide](https://onwaterguide.taobowen.com) · [TestFlight](https://testflight.apple.com/join/KeG13Rqh)
+> Version 1.2 is on the App Store. Version 2.0, with ice fishing, the new route planner and an optional Premium subscription, has been submitted to Apple for review. The pictures above are from 2.0.
+
+[App Store](https://apps.apple.com/app/anglerpilot-ai-fishing-guide/id6810367672) · [Website](https://anglerpilot.taobowen.com/)
