@@ -86,6 +86,33 @@ updateDate: 2026-12-29
 
 ![CI/CD diagram: feature branch, dev, promotion tests, staging, production and App Store](./ci-cd.png)
 
+# Measured improvements
+
+> These are test and staging measurements from December 2026, not figures from live users. Each one says where it was measured.
+
+## Better routes
+
+> - **Boat trips: 88 → 20 unused minutes** on average, after replacing beam search with ALNS. *17 lakes on staging, same inputs for both planners.*
+> - **Ice trips: 1 → 6 stops** in an 8-hour walk on Rice Lake, after moving ice fishing to the shared optimizer. *Local test, same candidate spots and limits.*
+
+## Faster server and data pipeline
+
+> - **Lake list: 3.0–3.6 s → 0.06–0.20 s**, by no longer loading every shoreline. Compression also cut the download from **1.14 MB to 0.10 MB**. *Local test with 3,157 made-up lakes.*
+> - **Ice route step: 10.4 s → 1.6 s** for the first plan after a restart, by indexing the lake outline once. *Local test with the real Lake Simcoe outline and half a CPU, like staging.*
+> - **Grouping fishing spots into zones: 22.6 s → 1.8 s** on Golden Lake, with identical zones. *Local test with real lake data.* Poohbah Lake, with 55,369 spots, had not finished after 50 minutes on staging. The new code took 34 seconds on my test machine.
+
+## An agent that suggests moves sooner
+
+> - **Suggested moves: 4 → 12** over the same four simulated fishing days. The old version almost always said "stay".
+> - **Longest quiet spell before a move: 56 → 32 minutes** on the two boat days. On the shore and ice days, the old version never suggested moving.
+>
+> *One simulated run of each day per version, with the real model. Real trips have not confirmed this yet.*
+
+## Scale and tests
+
+> - **3,158 Ontario lakes** were ready on staging after the December import. The checks held back 102 of the 3,252 lakes processed, mostly for poor source data. The live app offers fewer lakes for now.
+> - **2,262 automated backend tests** ran on the 28 December staging release, with no failures and 13 skipped.
+
 # Tradeoffs
 
 > **Simple infrastructure.** Tasks run on Fargate without a NAT gateway, and the database runs in a single zone. This keeps the fixed cost low, at the price of a less hardened setup.
