@@ -9,7 +9,7 @@
     "sizes": "(max-width: 640px) 100vw, 640px"
   },
   "covers/Guidexpect.png": {
-    "placeholder": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAABQBQCdASoYABgAPwFurk8rJqQiMAgBYCAJYwC2yYzQ5NrcIKTGn0OrCXJtdxNFp0fXnAAA/pADt5BizrGYEgX8Qy1WTN12pIqJHcNUFN8dKMK9pfxRLjgW+getd5R+GbVyUXlmFZI2XP7h4o4XieoC744hsTcF3lubKDg1PQneTiTX1hQz+iKtNgpvqSxSY4bPpiz77HGYDHmGF3z2IbPVEW+/sdEVEVqEj5/AAAA=",
+    "placeholder": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAAAwBQCdASoYABgAPwFurU6rJqQiMAgBYCAJYwC7AYy832w7je6YBFzwSo8WFRBbiO8oUAD+kXHpDpPqYi4HApmckDkavZxeYP/vAYu97QkmwGb+FQn3jF7LnCvzTYOwv6HuG/+X3j7aR+ZDef7njYjh7LuRlQpFl0+Drh0D7eweAwmMrm5QoELTKgg0Qrg2u0QLOisXjYUHBXzXU4ZwlSVAB8GC8Rl2P0oAAA==",
     "srcset": {
       "webp": "assets/covers/Guidexpect-320.webp 320w, assets/covers/Guidexpect-640.webp 640w, assets/covers/Guidexpect-960.webp 960w, assets/covers/Guidexpect-1280.webp 1280w",
       "jpg": "assets/covers/Guidexpect-320.jpg 320w, assets/covers/Guidexpect-640.jpg 640w, assets/covers/Guidexpect-960.jpg 960w, assets/covers/Guidexpect-1280.jpg 1280w"
@@ -18,7 +18,7 @@
     "sizes": "(max-width: 640px) 100vw, 640px"
   },
   "covers/IOCPageInspector.png": {
-    "placeholder": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADwAwCdASoYABAAPwFqrE8rJiQiMAgBYCAJQBOmUABfgOwErULree8AAP7uoHECiZFA1MogYJ+2bHTF5J0VYJ8S41dgRVSnLsQr/dR43Ofw8cKuGTwg11a4AAA=",
+    "placeholder": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACwAwCdASoYABAAPwFqrU8rJiQiMAgBYCAJQBOgA9HnfeOjldSUAAD+7qBxAomRQNTKIGDLc7PPZ/a5Q9BkIBWB94bF/miLFwU5H2IYTigNCy5e6GcwDGAA",
     "srcset": {
       "webp": "assets/covers/IOCPageInspector-320.webp 320w, assets/covers/IOCPageInspector-640.webp 640w, assets/covers/IOCPageInspector-960.webp 960w, assets/covers/IOCPageInspector-1280.webp 1280w",
       "jpg": "assets/covers/IOCPageInspector-320.jpg 320w, assets/covers/IOCPageInspector-640.jpg 640w, assets/covers/IOCPageInspector-960.jpg 960w, assets/covers/IOCPageInspector-1280.jpg 1280w"
@@ -45,7 +45,7 @@
     "sizes": "(max-width: 640px) 100vw, 640px"
   },
   "covers/OnwaterGuide.png": {
-    "placeholder": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAABQBACdASoYABIAPwFsrU8rJiQiMAgBYCAJZQC06CFTRv0Nxa8EdjEMcoQAAP7sLgKNx2F/lpR8KcvoGcCVrwaebtXFdmK1BGBZAES0VlkoAA==",
+    "placeholder": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQBACdASoYABIAPwFsrU8rJiQiMAgBYCAJZQC1G4CDQJHXj62/CZ6jAAD+7C4CjcdgiVvhYFZuJBwJKPk1Lv6R0BlP1O1k+rIuCiRnJUX9AAAA",
     "srcset": {
       "webp": "assets/covers/OnwaterGuide-320.webp 320w, assets/covers/OnwaterGuide-640.webp 640w, assets/covers/OnwaterGuide-960.webp 960w",
       "jpg": "assets/covers/OnwaterGuide-320.jpg 320w, assets/covers/OnwaterGuide-640.jpg 640w, assets/covers/OnwaterGuide-960.jpg 960w"
@@ -54,7 +54,7 @@
     "sizes": "(max-width: 640px) 100vw, 640px"
   },
   "covers/UIValidationToolkit.png": {
-    "placeholder": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAABwAwCdASoYABIAPwFsrE8rJiQjMAgBYCAJaQAAVFu83p79H7AArsiACQiGeOGJNuStyO8j/gaC2NZSZU0q98PspjJEPQ6oMXRRhVmk+lZ4nbYgAAA=",
+    "placeholder": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADwAwCdASoYABIAPwForlErJaQisBgIAWAgCWUAs4AQ9CaYC4xx1T08AP6pycx/M7fo3JY98BJ8EQV6o4nAFEsChoNdhNFucQHkJkJEa16ezwFuT4uvFr1fhdOeR/jP5V6vAzu/b74AZ2+AAAA=",
     "srcset": {
       "webp": "assets/covers/UIValidationToolkit-320.webp 320w, assets/covers/UIValidationToolkit-640.webp 640w, assets/covers/UIValidationToolkit-960.webp 960w, assets/covers/UIValidationToolkit-1280.webp 1280w",
       "jpg": "assets/covers/UIValidationToolkit-320.jpg 320w, assets/covers/UIValidationToolkit-640.jpg 640w, assets/covers/UIValidationToolkit-960.jpg 960w, assets/covers/UIValidationToolkit-1280.jpg 1280w"
