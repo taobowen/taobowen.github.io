@@ -231,16 +231,27 @@ User video \u2192 Preprocessing \u2192 Pose Estimation \u2192 Feature Extraction
 <p>Reading a depth chart is slow. Combining it with the weather, the launch, the boat&#39;s range and the time you have is slower. Most fishing apps stop at a pin on a map.</p>
 <p>The hard part is the <strong>system</strong>: turning government map data into places worth fishing, finding a good route within seconds, and keeping a session going when the lake has no signal.</p>
 </blockquote>
-<h1>Architecture</h1>
+<h1>System architecture</h1>
 <blockquote>
-<p>The iPhone app talks to one Spring Boot API on AWS. Heavy lake processing runs on separate workers, which start when jobs arrive and scale back to zero.</p>
+<p>The language model decides <strong>what to look for</strong>: structure types, depths and techniques. It <strong>never returns coordinates</strong>. Deterministic code finds the places, checks the limits and builds the route.</p>
 </blockquote>
-<p><img src="/assets/onwater-guide/architecture.png" alt="Architecture diagram: the iPhone app, the API, workers and data stores on AWS, and outside services" class="mark-img" /></p>
-<h1>System design</h1>
+<h2>The AI agent</h2>
 <blockquote>
-<p>The language model decides <strong>what to look for</strong>: structure types, depths and techniques. It <strong>never returns coordinates</strong>. Deterministic code finds the places, checks the limits and builds the route. Ice trips have their own planner, built on the same optimizer.</p>
+<p>The agent is quiet most of the time. An arrival, a run of bites, 20 quiet minutes, a change in the weather or a review that is due wakes it up. Events are queued, and new ones merge into the run that is already waiting.</p>
+<ul>
+<li><strong>Safety comes first.</strong> Fixed rules for storms, strong wind, remaining range and the time to get back run before the model does. When they block, the model is not called and the advice is to head back.</li>
+<li><strong>It weighs staying against moving.</strong> The model can call six read-only tools, for example to look up nearby stops, the structure of a stop or another route.</li>
+<li><strong>Every answer is checked twice.</strong> A validator checks the stop, range, time, weather and more. Then the advice is compared with the situation right now, so outdated advice is dropped.</li>
+<li><strong>Every run is bounded.</strong> Model turns, tool calls and total time all have limits. If a run fails, the earlier advice stays for as long as it still applies.</li>
+<li><strong>You decide.</strong> A suggested move happens only when you accept it.</li>
+</ul>
 </blockquote>
-<p><img src="/assets/onwater-guide/system-design.png" alt="System design diagram: from trip request to plan, and from session events to checked advice" class="mark-img" /></p>
+<p><img src="/assets/onwater-guide/agent-state-machine.png" alt="State machine of the AI agent: waiting, queued, safety check, thinking with tools, checks, and the advice shown, with its loops and failure paths" class="mark-img" /></p>
+<h2>Backend services</h2>
+<blockquote>
+<p>One Spring Boot API on AWS serves the iPhone app. Its modules share a PostgreSQL database. Slow lake processing goes through a queue to separate workers, which start when jobs arrive and scale back to zero. Photos go straight from the phone to S3.</p>
+</blockquote>
+<p><img src="/assets/onwater-guide/backend-architecture.png" alt="Backend architecture: the iPhone app, the API and its modules, the database, S3, the job queue and workers, and outside services" class="mark-img" /></p>
 <h1>Tech stack</h1>
 <blockquote>
 <p><strong>App:</strong> React Native, Expo, TypeScript, Mapbox, SQLite</p>
@@ -255,7 +266,7 @@ User video \u2192 Preprocessing \u2192 Pose Estimation \u2192 Feature Extraction
 <p>Each type of structure is processed on its own, so one failed step does not erase good results from the others.</p>
 <p>A lake goes live only after it passes the checks. Publishing switches to the new version in one step, so a plan never sees a half-finished lake.</p>
 </blockquote>
-<p><img src="/assets/onwater-guide/data-pipeline.png" alt="Data pipeline diagram: open data, import, quality gate, structure, snapshot, publish" class="mark-img" /></p>
+<p><img src="/assets/onwater-guide/data-pipeline.png" alt="Data pipeline diagram: import, quality gate, one branch for each structure type, snapshot and publish, with retry and failure paths" class="mark-img" /></p>
 <h2>Precomputed lakes: fixing a 265-second plan</h2>
 <blockquote>
 <p>An early version rebuilt the fishing targets and water paths on every request. On Rice Lake, one plan took <strong>about 265 seconds, 257 of them in route search</strong>.</p>
@@ -266,16 +277,6 @@ User video \u2192 Preprocessing \u2192 Pose Estimation \u2192 Feature Extraction
 <p>Boat routes use <strong>adaptive large neighbourhood search (ALNS)</strong>. It chooses the stops, their order and the time at each one, within the limits of the trip window and the boat&#39;s range. Every delivered boat route is checked against real water paths.</p>
 <p><strong>Beam search</strong> stays as an independent planner and takes over if ALNS fails. With the same inputs on 17 lakes, ALNS found a higher-value route than beam search on 16 and tied on one.</p>
 </blockquote>
-<h2>A real-time agent with limits</h2>
-<blockquote>
-<p>The agent wakes up on events such as an arrival, a run of bites, a quiet spell or a change in the weather. It can call six read-only tools, for example to look up nearby stops, the structure of a stop or another route.</p>
-<ul>
-<li><strong>Safety comes first.</strong> Fixed rules for storms, strong wind and remaining range run before the model does. When they block, the model is not called and the advice is to head back.</li>
-<li><strong>Every answer is checked.</strong> A validator checks the stop, range, time, weather and more. If an answer fails, the advice is to stay.</li>
-<li><strong>Every run is bounded.</strong> Model turns, tool calls and total time all have limits.</li>
-<li><strong>You decide.</strong> A suggested move happens only when you accept it.</li>
-</ul>
-</blockquote>
 <h2>Testing an agent without going fishing</h2>
 <blockquote>
 <p>A simulator plays whole fishing days through the public API, with GPS, weather, bites and catches. I use it to compare agent versions and measure their cost. The live version can be changed or rolled back without a new deployment.</p>
@@ -284,7 +285,7 @@ User video \u2192 Preprocessing \u2192 Pose Estimation \u2192 Feature Extraction
 <blockquote>
 <p>Every release starts from one approved commit. For the backend, GitHub Actions runs the full test suite, builds one Docker image and deploys it to staging with AWS CDK. Production gets <strong>the same image</strong>, not a new build. A failed rollout goes back to the previous version.</p>
 </blockquote>
-<p><img src="/assets/onwater-guide/ci-cd.png" alt="CI/CD diagram: feature branch, dev, promotion tests, staging, production and App Store" class="mark-img" /></p>
+<p><img src="/assets/onwater-guide/ci-cd.png" alt="CI/CD diagram: one approved commit, separate backend and app paths, approvals, rollback and failure paths" class="mark-img" /></p>
 <h1>Measured improvements</h1>
 <blockquote>
 <p>These are test and staging measurements from December 2026, not figures from live users. Each one says where it was measured.</p>
