@@ -21,17 +21,27 @@ updateDate: 2026-12-29
 >
 > The hard part is the **system**: turning government map data into places worth fishing, finding a good route within seconds, and keeping a session going when the lake has no signal.
 
-# Architecture
+# System architecture
 
-> The iPhone app talks to one Spring Boot API on AWS. Heavy lake processing runs on separate workers, which start when jobs arrive and scale back to zero.
+> The language model decides **what to look for**: structure types, depths and techniques. It **never returns coordinates**. Deterministic code finds the places, checks the limits and builds the route.
 
-![Architecture diagram: the iPhone app, the API, workers and data stores on AWS, and outside services](./architecture.png)
+## The AI agent
 
-# System design
+> The agent is quiet most of the time. An arrival, a run of bites, 20 quiet minutes, a change in the weather or a review that is due wakes it up. Events are queued, and new ones merge into the run that is already waiting.
+>
+> - **Safety comes first.** Fixed rules for storms, strong wind, remaining range and the time to get back run before the model does. When they block, the model is not called and the advice is to head back.
+> - **It weighs staying against moving.** The model can call six read-only tools, for example to look up nearby stops, the structure of a stop or another route.
+> - **Every answer is checked twice.** A validator checks the stop, range, time, weather and more. Then the advice is compared with the situation right now, so outdated advice is dropped.
+> - **Every run is bounded.** Model turns, tool calls and total time all have limits. If a run fails, the earlier advice stays for as long as it still applies.
+> - **You decide.** A suggested move happens only when you accept it.
 
-> The language model decides **what to look for**: structure types, depths and techniques. It **never returns coordinates**. Deterministic code finds the places, checks the limits and builds the route. Ice trips have their own planner, built on the same optimizer.
+![State machine of the AI agent: waiting, queued, safety check, thinking with tools, checks, and the advice shown, with its loops and failure paths](./agent-state-machine.png)
 
-![System design diagram: from trip request to plan, and from session events to checked advice](./system-design.png)
+## Backend services
+
+> One Spring Boot API on AWS serves the iPhone app. Its modules share a PostgreSQL database. Slow lake processing goes through a queue to separate workers, which start when jobs arrive and scale back to zero. Photos go straight from the phone to S3.
+
+![Backend architecture: the iPhone app, the API and its modules, the database, S3, the job queue and workers, and outside services](./backend-architecture.png)
 
 # Tech stack
 
@@ -53,7 +63,7 @@ updateDate: 2026-12-29
 >
 > A lake goes live only after it passes the checks. Publishing switches to the new version in one step, so a plan never sees a half-finished lake.
 
-![Data pipeline diagram: open data, import, quality gate, structure, snapshot, publish](./data-pipeline.png)
+![Data pipeline diagram: import, quality gate, one branch for each structure type, snapshot and publish, with retry and failure paths](./data-pipeline.png)
 
 ## Precomputed lakes: fixing a 265-second plan
 
@@ -67,15 +77,6 @@ updateDate: 2026-12-29
 >
 > **Beam search** stays as an independent planner and takes over if ALNS fails. With the same inputs on 17 lakes, ALNS found a higher-value route than beam search on 16 and tied on one.
 
-## A real-time agent with limits
-
-> The agent wakes up on events such as an arrival, a run of bites, a quiet spell or a change in the weather. It can call six read-only tools, for example to look up nearby stops, the structure of a stop or another route.
->
-> - **Safety comes first.** Fixed rules for storms, strong wind and remaining range run before the model does. When they block, the model is not called and the advice is to head back.
-> - **Every answer is checked.** A validator checks the stop, range, time, weather and more. If an answer fails, the advice is to stay.
-> - **Every run is bounded.** Model turns, tool calls and total time all have limits.
-> - **You decide.** A suggested move happens only when you accept it.
-
 ## Testing an agent without going fishing
 
 > A simulator plays whole fishing days through the public API, with GPS, weather, bites and catches. I use it to compare agent versions and measure their cost. The live version can be changed or rolled back without a new deployment.
@@ -84,7 +85,7 @@ updateDate: 2026-12-29
 
 > Every release starts from one approved commit. For the backend, GitHub Actions runs the full test suite, builds one Docker image and deploys it to staging with AWS CDK. Production gets **the same image**, not a new build. A failed rollout goes back to the previous version.
 
-![CI/CD diagram: feature branch, dev, promotion tests, staging, production and App Store](./ci-cd.png)
+![CI/CD diagram: one approved commit, separate backend and app paths, approvals, rollback and failure paths](./ci-cd.png)
 
 # Measured improvements
 
