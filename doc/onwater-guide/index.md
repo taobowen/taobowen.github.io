@@ -4,7 +4,7 @@ description: An iPhone app that plans your fishing day and guides you on the wat
 category: AI & Mobile Apps
 order: 1
 createDate: 2026-09-09
-updateDate: 2026-12-29
+updateDate: 2027-01-01
 ---
 
 # About
@@ -89,7 +89,7 @@ updateDate: 2026-12-29
 
 # Measured improvements
 
-> These are test and staging measurements from December 2026, not figures from live users. Each one says where it was measured.
+> Apart from the lake count, these are test and staging measurements from December 2026, not figures from live users. Each one says where it was measured.
 
 ## Better routes
 
@@ -111,7 +111,7 @@ updateDate: 2026-12-29
 
 ## Scale and tests
 
-> - **3,158 Ontario lakes** were ready on staging after the December import. The checks held back 102 of the 3,252 lakes processed, mostly for poor source data. The live app offers fewer lakes for now.
+> - **Ontario lakes in the live app: 65 → 2,720**, published on 1 January 2027 with no downtime. The import processed 3,252 lakes, and its checks held back 102, mostly for poor source data.
 > - **2,262 automated backend tests** ran on the 28 December staging release, with no failures and 13 skipped.
 
 # Tradeoffs
@@ -122,6 +122,6 @@ updateDate: 2026-12-29
 
 # Release
 
-> Version 1.2 is on the App Store. Version 2.0, with ice fishing, the new route planner and an optional Premium subscription, has been submitted to Apple for review. The pictures above are from 2.0.
+> **Version 2.0** has been on the App Store since 31 December 2026. It adds ice fishing, the new route planner and an optional Premium subscription.
 
 [App Store](https://apps.apple.com/app/anglerpilot-ai-fishing-guide/id6810367672) · [Website](https://anglerpilot.taobowen.com/)
