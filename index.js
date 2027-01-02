@@ -288,7 +288,7 @@ User video \u2192 Preprocessing \u2192 Pose Estimation \u2192 Feature Extraction
 <p><img src="/assets/onwater-guide/ci-cd.png" alt="CI/CD diagram: one approved commit, separate backend and app paths, approvals, rollback and failure paths" class="mark-img" /></p>
 <h1>Measured improvements</h1>
 <blockquote>
-<p>These are test and staging measurements from December 2026, not figures from live users. Each one says where it was measured.</p>
+<p>Apart from the lake count, these are test and staging measurements from December 2026, not figures from live users. Each one says where it was measured.</p>
 </blockquote>
 <h2>Better routes</h2>
 <blockquote>
@@ -316,7 +316,7 @@ User video \u2192 Preprocessing \u2192 Pose Estimation \u2192 Feature Extraction
 <h2>Scale and tests</h2>
 <blockquote>
 <ul>
-<li><strong>3,158 Ontario lakes</strong> were ready on staging after the December import. The checks held back 102 of the 3,252 lakes processed, mostly for poor source data. The live app offers fewer lakes for now.</li>
+<li><strong>Ontario lakes in the live app: 65 \u2192 2,720</strong>, published on 1 January 2027 with no downtime. The import processed 3,252 lakes, and its checks held back 102, mostly for poor source data.</li>
 <li><strong>2,262 automated backend tests</strong> ran on the 28 December staging release, with no failures and 13 skipped.</li>
 </ul>
 </blockquote>
@@ -327,7 +327,7 @@ User video \u2192 Preprocessing \u2192 Pose Estimation \u2192 Feature Extraction
 </blockquote>
 <h1>Release</h1>
 <blockquote>
-<p>Version 1.2 is on the App Store. Version 2.0, with ice fishing, the new route planner and an optional Premium subscription, has been submitted to Apple for review. The pictures above are from 2.0.</p>
+<p><strong>Version 2.0</strong> has been on the App Store since 31 December 2026. It adds ice fishing, the new route planner and an optional Premium subscription.</p>
 </blockquote>
 <p><a href="https://apps.apple.com/app/anglerpilot-ai-fishing-guide/id6810367672">App Store</a> \xB7 <a href="https://anglerpilot.taobowen.com/">Website</a></p>
 </div>`}})}var $i={"/IOCPageInspector":yr,"/MarkdownPortfolioGenerator":vr,"/UIValidationToolkit":xr,"/Guidex":kr,"/Guidexpect":wr,"/InterviewTracker":br,"/OnwaterGuide":Rr},Ra=$i;import{jsx as U,jsxs as qi}from"react/jsx-runtime";function Lr(){let[e,t]=kt([]),[r,n]=kt("All"),[a,o]=kt("Manual"),[i,l]=kt(1);La(()=>{fetch("./rawList.json").then(d=>d.json()).then(t).catch(d=>{})},[]);let s=Ca(()=>{let d=r==="All"?e:e.filter(p=>p.category===r),f=p=>{let h=new Date(p).getTime();return Number.isNaN(h)?0:h},g=p=>{let h=Number(p);return Number.isFinite(h)?h:Number.MAX_SAFE_INTEGER};return[...d].sort((p,h)=>{if(a==="Manual"){let x=g(p.order)-g(h.order);if(x!==0)return x}if(a==="Created"){let x=f(h.createDate)-f(p.createDate);if(x!==0)return x}if(a==="Updated"){let x=f(h.updateDate)-f(p.updateDate);if(x!==0)return x}return String(p.title||"").localeCompare(String(h.title||""))})},[e,r,a]),c=(d,f)=>{let g=[];for(let m=0;m<d.length;m+=f)g.push(d.slice(m,m+f));return g},u=Ca(()=>c(s,i),[s,i]);return La(()=>{let d=()=>{let f=window.innerWidth,g=s.length;f>=1360?l(g>=9?3:2):f>=680?l(2):l(1)};return d(),window.addEventListener("resize",d),()=>window.removeEventListener("resize",d)},[s.length]),U(Jt,{children:U(Vi,{fallback:U("div",{children:"Loading..."}),children:U(Vt,{children:qi(Ie,{path:"/",element:U(rr,{rawList:e,filterCategory:r,sortOrder:a,setFilterCategory:n,setSortOrder:o}),children:[U(Ie,{index:!0,element:U(fr,{flipKey:`${i}-${r}-${a}-${s.length}`,children:U("div",{className:"project-list",children:u.map((d,f)=>U("div",{className:"project-row",children:d.map(g=>U(pr,{flipId:g.path,children:U("div",{className:"card-wrap",children:U(mr,{project:g})})},g.path))},`row-${i}-${f}`))})})}),Object.entries(Ra).map(([d,f])=>U(Ie,{path:d,element:U(f,{})},d))]})})})})}import{jsx as Ji}from"react/jsx-runtime";var Yi=Gi.createRoot(document.getElementById("root"));Yi.render(Ji(Lr,{}));
